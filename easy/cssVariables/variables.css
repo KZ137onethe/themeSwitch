@@ -1,0 +1,15 @@
+:root {
+  --theme-bgColor: #ebeee8;
+  --theme-color: #1e2732;
+}
+
+.dark {
+  --theme-bgColor: #31322c;
+  --theme-color: #dfe0d9;
+}
+
+.light {
+  --theme-bgColor: #efefef;
+  --theme-color: #779649;
+}
+

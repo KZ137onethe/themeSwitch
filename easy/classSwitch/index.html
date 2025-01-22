@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <div class="main">
+      Hello，world！
+    </div>
+    <select name="switch" id="theme-select">
+      <option value="">请选择主题</option>
+      <option value="dark">黑色主题</option>
+      <option value="light">亮色主题</option>
+    </select>
+  </div>
+</body>
+<script>
+const appEl = document.querySelector('#app')
+const selectEl = document.querySelector('#theme-select')
+
+selectEl.addEventListener('input', function() {
+  // 移除所有类名
+  const names = appEl.className.split(' ').filter(item => item !== '')
+  while(names.length !== 0) {
+    appEl.classList.remove(names.pop())
+  }
+  const className = this.value
+  if(className) {
+    appEl.classList.add(className)
+  }
+})
+
+</script>
+</html>

@@ -1,0 +1,23 @@
+@import './theme.css';
+
+body {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 16px;
+  color: var(--text-color);
+  background-image: linear-gradient(to left bottom, var(--bg1), var(--bg2));
+  transition: color 0.2s, background 0.4s;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-image: var(--bg-img);
+  background-position: center;
+  background-repeat: no-repeat round;
+  background-size: contain;
+  transition: background 0.6s ease-in-out;
+}

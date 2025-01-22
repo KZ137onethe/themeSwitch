@@ -1,0 +1,12 @@
+{
+  "name": "@theme-switch/css-filter",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "runner": "http-server ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

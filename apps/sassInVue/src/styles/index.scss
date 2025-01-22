@@ -1,0 +1,29 @@
+@use './theme' as t;
+
+body {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 16px;
+  @include t.useTheme {
+    color: t.getVar('text-color');
+    background-image: linear-gradient(to left bottom, t.getVar('bg1'), t.getVar('bg2'));
+  }
+  transition: color 0.2s, background 0.4s;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  @include t.useTheme {
+    background: {
+      image: t.getVar('bg-img');
+      position: center;
+      repeat: no-repeat round;
+      size: contain;
+    };
+  }
+  transition: background 0.6s ease-in-out;
+}

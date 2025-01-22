@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./css/base.css">
+</head>
+<body>
+  <div id="app">
+    <div class="main">
+      Hello，world！
+    </div>
+    <select name="switch" id="theme-select">
+      <option value="">请选择主题</option>
+      <option value="dark">黑色主题</option>
+      <option value="light">亮色主题</option>
+    </select>
+  </div>
+</body>
+<script>
+const selectEl = document.querySelector('#theme-select')
+
+selectEl.addEventListener('input', function() {
+  const fileName = this.value
+  if(fileName) {
+    loadLinkCss({ fileName, format: 'css' })
+    .then(() => {
+      console.log('样式加载成功！')
+    })
+    .catch(() => {
+      console.log('样式加载失败！')
+    })
+  }
+})
+
+function loadLinkCss({ folder = 'css', fileName, format } = {}) {
+  // 清理之前标记加载的link标签
+  const markerLinks = document.querySelectorAll('link[data-type="dynamic"]')
+  markerLinks.forEach((markLink) => {
+    markLink.parentNode.removeChild(markLink)
+  })
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link')
+    link.setAttribute('data-type', 'dynamic')
+    link.rel = 'stylesheet'
+    link.href = `./${folder}/${fileName}.${format}`
+
+    link.onload = resolve
+    link.onerror = reject
+
+    document.head.appendChild(link)
+  })
+}
+</script>
+</html>
