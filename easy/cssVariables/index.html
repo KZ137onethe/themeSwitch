@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./node_modules/@theme-switch/shared/css/base.css">
+  <link rel="stylesheet" href="./variables.css">
+  <style>
+    #app {
+      color: var( --theme-color);
+      background-color: var(--theme-bgColor);
+      transition: all 0.5s;
+    }
+  </style>
 </head>
 <body>
   <div id="app">

@@ -10,7 +10,8 @@
     "runner:css-variables": "pnpm -F @theme-switch/css-variables runner",
     "dev:css-in-vue": "pnpm -F @theme-switch/css-in-vue dev",
     "dev:sass-in-vue": "pnpm -F @theme-switch/sass-in-vue dev",
-    "dev:element": "pnpm -F @theme-switch/elementplus dev"
+    "dev:element": "pnpm -F @theme-switch/elementplus dev",
+    "run:ani-clip": "pnpm -F @theme-switch/animation-clip"
   },
   "keywords": [
     "theme"
