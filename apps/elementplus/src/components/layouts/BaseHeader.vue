@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import { toggleDark } from '~/composables'
+import { Icon } from '@iconify/vue'
+import { isDark, toggleDark } from '~/composables'
 </script>
 
 <template>
   <el-menu class="el-menu-demo" mode="horizontal" :ellipsis="false" router>
     <el-menu-item index="/">
-      <div class="menu-header flex items-center justify-center gap-2">
-        <div class="text-xl" i-ep-element-plus />
+      <div class="menu-header">
+        <Icon icon="mynaui:box-solid" width="40" height="40"></Icon>
         <span>Element Plus</span>
       </div>
     </el-menu-item>
@@ -47,25 +48,32 @@ import { toggleDark } from '~/composables'
 
     <el-menu-item h="full" @click="toggleDark()">
       <button
-        class="w-full cursor-pointer border-none bg-transparent"
+        class="t-theme"
         style="height: var(--t-menu-item-height)"
       >
-        <i inline-flex i="dark:ep-moon ep-sunny" />
+        <Icon v-if="isDark" icon="line-md:moon" width="30" height="30" color="#fff799" />
+        <Icon v-else icon="line-md:sun-rising-filled-loop" width="30" height="30" color="#e18a3b" />
       </button>
     </el-menu-item>
   </el-menu>
 </template>
 
-<style lang="scss">
+<style scoped lang="scss">
 .menu-header {
   display: flex;
   justify-content: center;
-  align-content: center;
+  align-items: center;
+  vertical-align: middle;
 }
 
-.t-menu-demo {
+.el-menu-demo {
   &.t-menu--horizontal > .t-menu-item:nth-child(1) {
     margin-right: auto;
   }
+}
+
+.t-theme {
+  border: none;
+  background: transparent;
 }
 </style>

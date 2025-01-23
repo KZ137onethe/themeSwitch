@@ -9,9 +9,12 @@
     "runner:css-filter": "pnpm -F @theme-switch/css-filter runner",
     "runner:css-variables": "pnpm -F @theme-switch/css-variables runner",
     "dev:css-in-vue": "pnpm -F @theme-switch/css-in-vue dev",
-    "dev:sass-in-vue": "pnpm _F @theme-switch/sass-in-vue dev"
+    "dev:sass-in-vue": "pnpm -F @theme-switch/sass-in-vue dev",
+    "dev:element": "pnpm -F @theme-switch/elementplus dev"
   },
-  "keywords": ["theme"],
+  "keywords": [
+    "theme"
+  ],
   "author": "guanhai",
   "license": "ISC",
   "devDependencies": {

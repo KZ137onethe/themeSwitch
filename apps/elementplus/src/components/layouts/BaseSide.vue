@@ -1,11 +1,5 @@
 <script lang="ts" setup>
-import { ElMenu, ElSubMenu, ElMenuItemGroup, ElMenuItem, ElIcon } from 'element-plus'
-import {
-  Document,
-  Menu as IconMenu,
-  Location,
-  Setting,
-} from '@element-plus/icons-vue'
+import { Icon } from '@iconify/vue'
 
 // const isCollapse = ref(true)
 function handleOpen(key: string, keyPath: string[]) {
@@ -18,7 +12,6 @@ function handleClose(key: string, keyPath: string[]) {
 
 <template>
   <el-menu
-    router
     default-active="1"
     class="el-menu-vertical-demo"
     @open="handleOpen"
@@ -27,7 +20,7 @@ function handleClose(key: string, keyPath: string[]) {
     <el-sub-menu index="1">
       <template #title>
         <el-icon>
-          <Location />
+          <Icon icon="mdi:location" width="96" height="96"></Icon>
         </el-icon>
         <span>Navigator One</span>
       </template>
@@ -58,7 +51,7 @@ function handleClose(key: string, keyPath: string[]) {
     </el-sub-menu>
     <el-menu-item index="/nav/2">
       <el-icon>
-        <IconMenu />
+        <Icon icon="ep:menu" width="96" height="96"></Icon>
       </el-icon>
       <template #title>
         Navigator Two
@@ -66,7 +59,7 @@ function handleClose(key: string, keyPath: string[]) {
     </el-menu-item>
     <el-menu-item index="3" disabled>
       <el-icon>
-        <Document />
+        <Icon icon="ep:document" width="96" height="96"></Icon>
       </el-icon>
       <template #title>
         Navigator Three
@@ -74,7 +67,7 @@ function handleClose(key: string, keyPath: string[]) {
     </el-menu-item>
     <el-menu-item index="/nav/4">
       <el-icon>
-        <Setting />
+        <Icon icon="uil:setting" width="96" height="96"></Icon>
       </el-icon>
       <template #title>
         Navigator Four

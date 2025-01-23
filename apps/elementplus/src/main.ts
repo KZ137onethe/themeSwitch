@@ -1,6 +1,6 @@
 import { createApp } from 'vue'
 
-import "./styles/index.scss"
+import "~/styles/index.scss"
 
 import 'element-plus/theme-chalk/src/message.scss'
 import 'element-plus/theme-chalk/src/message-box.scss'

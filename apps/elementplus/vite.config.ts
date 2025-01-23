@@ -8,6 +8,14 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
 // https://vite.dev/config/
 export default defineConfig({
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `@use "~/styles/element/index.scss" as *;`,
+        api: 'modern-compiler'
+      }
+    },
+  },
   plugins: [
     vue(),
     AutoImport({
@@ -17,14 +25,6 @@ export default defineConfig({
       resolvers: [ElementPlusResolver()]
     })
   ],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        additionalData: `@use "~/styles/element/index.scss" as *;`,
-        api: 'modern-compiler'
-      }
-    },
-  },
   resolve: {
     alias: {
       "~/": `${path.resolve(__dirname, 'src')}/`
