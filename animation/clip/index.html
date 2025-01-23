@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="node_modules/@theme-switch/shared/css/base.css">
+  <link rel="stylesheet" href="node_modules/@theme-switch/shared/css/switch.css">
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    #app {
+      color: var(--text-color);
+      background: linear-gradient(to left bottom, var(--bg-color-1), var(--bg-color-2));
+    }
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span class="switch-title">主题：&nbsp;</span>
+      <label class="switch">
+        <input type="checkbox">
+        <div class="slider round"></div>
+      </label>
+      &nbsp;
+      <span class="switch-name"> light </span>
+    </header>
+    <div class="main">
+      Hello, world!
+    </div>
+  </div>
+</body>
+<script>
+  const Theme = {
+    Light: 'light',
+    Dark: 'dark'
+  }
+
+  const switchContainerEl = document.querySelector('.switch')
+  const switchEl = switchContainerEl.querySelector("input[type='checkbox']")
+  const themeNameEl = document.querySelector('.switch-name')
+
+  // 圆
+  const circle = {
+    radius: undefined,
+    x: undefined,
+    y: undefined
+  }
+
+  switchContainerEl.addEventListener('mouseenter', function(event) {
+    const { clientX, clientY } = event
+    circle.x = clientX
+    circle.y = clientY
+    circle.radius = Math.hypot(
+      Math.max(clientX, innerWidth - clientX),
+      Math.max(clientY, innerHeight - clientY)
+    )
+  })
+
+  switchEl.addEventListener('change', function(event) {
+    const isDark = event.target.checked
+    const theme = isDark ? Theme.Dark : Theme.Light
+    const { clientX, clinetY } = event
+
+    themeNameEl.innerHTML = theme
+    const transition = document.startViewTransition(() => {
+      document.documentElement.dataset.theme = theme
+    })
+
+    // 在这里黑色主题是覆盖物
+    transition.ready.then(() => {
+      const circlePath = [
+        `circle(0px at ${circle.x}px ${circle.y}px)`,
+        `circle(${circle.radius}px at ${circle.x}px ${circle.y}px)`
+      ]
+      document.documentElement.animate(
+        {
+          // 根据圆心的位置和半径画圆
+          clipPath: isDark ? circlePath.reverse() : circlePath
+        },
+        {
+          duration: 1000,
+          pseudoElement: isDark ? "::view-transition-old(root)" : "::view-transition-new(root)"
+        }
+      )
+    })
+  })
+</script>
+</html>
