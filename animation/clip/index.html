@@ -14,7 +14,7 @@
     }
     header {
       display: flex;
-      justify-content: center;
+      justify-content: end;
       align-items: center;
       margin: 1rem;
     }
@@ -74,6 +74,7 @@
     })
 
     // 在这里黑色主题是覆盖物
+    // 新节点是亮色主题，旧节点是黑色主题
     transition.ready.then(() => {
       const circlePath = [
         `circle(0px at ${circle.x}px ${circle.y}px)`,
