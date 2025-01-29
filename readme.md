@@ -166,7 +166,19 @@
 
    3. 再视图过渡返回的实例上兑现 伪元素树创建且过渡动画即将开始的Promise
 
-   4. 通过[`Element`](https://developer.mozilla.org/zh-CN/docs/Web/API/Element)的 [animate](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/animate)来运行动画，第一个参数传入关键帧，第二个参数传入配置，比如说：动画的时间
+   4. 通过[`Element`](https://developer.mozilla.org/zh-CN/docs/Web/API/Element)的 [animate](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/animate)对**暗色主题**执行动画，第一个参数传入关键帧，第二个参数传入配置，比如说：动画的时间（duration），指定动画运用在哪个伪元素（pseudoElement）
 
-      > 注意：需要将新旧的过渡图层的动画置为空，覆盖层的样式层级需要往上去调（为什么呢？有待研究。。。。）
+      > 注意：
+      >
+      > 1. 需要将新旧的过渡图层的动画置为空，因为默认的 CSS 动画是从新状态从旧状态上方“擦除”的，而不是过渡 => 参考：[ViewTransition：ready 属性](https://developer.mozilla.org/zh-CN/docs/Web/API/ViewTransition/ready)
+      >
+      > 2. **视图过渡 API 的工作方式**：
+      >
+      >    - 当您使用 `document.startViewTransition()` 时，浏览器会创建两个视图：旧视图和新视图。
+      >    - 旧视图是过渡开始前的视图，新视图是过渡结束后的视图。
+      >    - 在过渡过程中，这两个视图会短暂地同时存在。
+      >
+      >    所以从暗色主题切换成亮色主题时，这里有一个关键点：在过渡开始时，`data-theme` 属性已经更新为 `"light"`，这意味着旧视图（暗色主题）已经“消失”了。浏览器需要知道如何处理这个旧视图，即使它的 `data-theme` 属性不再匹配。
+      >
+      >    通过设置 `html[data-theme="light"]::view-transition-old(root)` 的 `z-index`，您实际上是在告诉浏览器：“在从暗色主题切换到亮色主题时，即使旧视图的 `data-theme` 属性已经是 `'light'`，我仍然希望它表现得像旧视图一样，并且在堆叠顺序中位于下方。”
 

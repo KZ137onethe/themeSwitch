@@ -36,12 +36,11 @@
     </div>
   </div>
 </body>
-<script>
+<script type="module">
   const Theme = {
     Light: 'light',
     Dark: 'dark'
   }
-
   const switchContainerEl = document.querySelector('.switch')
   const switchEl = switchContainerEl.querySelector("input[type='checkbox']")
   const themeNameEl = document.querySelector('.switch-name')
@@ -66,15 +65,11 @@
   switchEl.addEventListener('change', function(event) {
     const isDark = event.target.checked
     const theme = isDark ? Theme.Dark : Theme.Light
-    const { clientX, clinetY } = event
-
     themeNameEl.innerHTML = theme
     const transition = document.startViewTransition(() => {
       document.documentElement.dataset.theme = theme
     })
 
-    // 在这里黑色主题是覆盖物
-    // 新节点是亮色主题，旧节点是黑色主题
     transition.ready.then(() => {
       const circlePath = [
         `circle(0px at ${circle.x}px ${circle.y}px)`,
@@ -83,11 +78,12 @@
       document.documentElement.animate(
         {
           // 根据圆心的位置和半径画圆
-          clipPath: isDark ? circlePath.reverse() : circlePath
+          clipPath: isDark ? circlePath : circlePath.reverse()
         },
         {
           duration: 1000,
-          pseudoElement: isDark ? "::view-transition-old(root)" : "::view-transition-new(root)"
+          // 这样动画只会应用在暗色主题上
+          pseudoElement: isDark ? "::view-transition-new(root)" : "::view-transition-old(root)",
         }
       )
     })

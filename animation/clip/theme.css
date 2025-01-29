@@ -1,19 +1,30 @@
-:root {
+:root{
+  --name: light;
   --text-color: #1e2732;
   --bg-color-1: #f9d3e3;
   --bg-color-2: #d4e5ef;
 }
 
 html[data-theme="dark"] {
+  --name: dark;
   --text-color: #f5f3f2;
   --bg-color-1: #775039;
   --bg-color-2: #420b2f;
 }
 
-html[data-theme="dark"]::view-transition-old(root) {
+
+
+/* 因为从亮色主题过渡到暗色主题时，暗色主题的css选择器权重大于亮色主题，所以下面不需要设置 */
+/* html[data-theme="dark"]::view-transition-new(root) {
+  z-index: 1;
+} */
+
+/* 确保从暗色主题过渡到亮色主题时，能够显示亮色主题部分 */
+html[data-theme="light"]::view-transition-old(root){
   z-index: 1;
 }
 
+/* 默认情况下，新状态从旧状态上方“擦除”，而不是过渡 */
 ::view-transition-new(root),
 ::view-transition-old(root) {
   animation: none;
