@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <link rel="stylesheet" href="./node_modules/@theme-switch/shared/css/base.css">
+  <style>
+    #app {
+      background-color: white;
+    }
+  </style>
 </head>
 <body>
   <div id="app">
@@ -30,11 +35,11 @@ selectEl.addEventListener('input', function() {
 function themeReversal(val) {
   switch(val) {
     case 'dark':
-      appEl.style.setProperty('filter', 'invert(100%) hue-rotate(180deg) brightness(115%) contrast(95%)', 'important')
+      appEl.style.setProperty('filter', 'invert(100%) hue-rotate(180deg) brightness(115%) contrast(95%)', 'important');
       break;
     case '':
     case 'light':
-      appEl.style.filter = ''
+      appEl.style.setProperty('filter', '');
       break;
     default: undefined
   }
