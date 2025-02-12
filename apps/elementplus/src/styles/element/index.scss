@@ -1,6 +1,6 @@
 $--colors: (
   'primary': (
-    'base': green,
+    'base': #2ecc71,
   ),
   'success': (
     'base': #21ba45,
@@ -19,15 +19,19 @@ $--colors: (
   ),
 );
 
+// link: "../../../node_modules/element-plus/theme-chalk/src/mixins/config.scss"
+// 重命名组件库内部的css变量的前缀名
 @forward 'element-plus/theme-chalk/src/mixins/config.scss' with (
-  $namespace: 't'
+  $namespace: 't',
 );
 
+// link: "../../../node_modules/element-plus/theme-chalk/src/common/var.scss"
 @forward 'element-plus/theme-chalk/src/common/var.scss' with (
   // do not use same name, it will override.
+  // 重命名$colors map结构，用于命名组件库中带有状态类型的css变量、按钮的边框颜色、链接的文字颜色
   $colors: $--colors,
+  // 重命名组件库中button的水平padding值
   $button-padding-horizontal: ('default': 50px)
 );
-
 
 @use './dark';

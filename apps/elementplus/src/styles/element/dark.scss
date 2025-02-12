@@ -4,6 +4,7 @@ $--colors: (
   ),
 );
 
+// 真实路径: "../../../node_modules/element-plus/theme-chalk/src/dark/var.scss"
 @forward 'element-plus/theme-chalk/src/dark/var.scss' with (
   $colors: $--colors
 );

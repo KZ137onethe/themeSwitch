@@ -1,6 +1,8 @@
 node_modules
 dist
 .cache
+.idea
 
 pnpm-lock.yaml
 package-lock.json
+pnpm-lock.yaml

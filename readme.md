@@ -8,11 +8,36 @@
 
 [基于CSS变量的主题切换 - 渡一](https://www.bilibili.com/video/BV1BM411Z7V3/?spm_id_from=333.337.search-card.all.click&vd_source=1c6268f99220acd2592c93a3a87cbe31)
 
-[How to create a theme switcher with HTML & CSS - Kevin Powell)](https://www.youtube.com/watch?v=fyuao3G-2qg)
+[How to create a theme switcher with HTML &amp; CSS - Kevin Powell)](https://www.youtube.com/watch?v=fyuao3G-2qg)
 
 [element-plus-vite-starter - elementplus官方推荐的开源项目](https://github.com/element-plus/element-plus-vite-starter)
 
 [前端实现Element Plus的炫酷主题切换详细过程！！](https://www.bilibili.com/video/BV1Ki421S7WB/?spm_id_from=333.337.search-card.all.click&vd_source=1c6268f99220acd2592c93a3a87cbe31)
+
+### 目录结构
+
+该仓库采用monorepo的架构，着重讨论前端的主题切换的方案，下面是仓库目录的介绍：
+
+``````
+├─ .resources                      // 静态资源
+├─ animation                       // 主题切换 - 动画相关
+│  └─ clip                         // 主题切换 - 动画相关 - 扩张圆动画
+├─ apps                            // 主题切换 - 工程化应用相关
+│  ├─ cssInVue                     // 主题切换 - 工程化应用相关 - 在Vue3中使用css
+│  ├─ elementplus                  // 主题切换 - 工程化应用相关 - 使用element-plus
+│  └─ sassInVue                    // 主题切换 - 工程化应用相关 - 在Vue3中使用sass预处理器
+├─ easy                            // 主题切换 - 简易 
+│  ├─ classSwitch                  // 主题切换 - 简易 - 类名切换
+│  ├─ cssFilter                    // 主题切换 - 简易 - css滤镜
+│  ├─ cssVariables                 // 主题切换 - 简易 - css变量
+│  ├─ dynamicLink                  // 主题切换 - 简易 - 动态链接
+│  └─ modernHas                    // 主题切换 - 简易 - 现代化:has伪类
+├─ readme.md                       // 文档说明
+└─ shared                          // 多仓库子仓库实例共享的仓库
+   └─ css                          // 共享css
+      ├─ base.css                  // 共享css - 布局css
+      └─ switch.css                // 共享css - 开关样式css
+``````
 
 ### 目的和效果
 
@@ -21,8 +46,6 @@
 效果：视觉上的变化
 
 <img src="D:\FrontEndDevelopment\learn\themeSwitch\.resources\theme_ani.gif" alt="动画" style="zoom:80%;" />
-
-
 
 ### 方案
 
@@ -38,7 +61,6 @@
 
    1. 动态加载样式文件，可能会因为网络问题导致样式加载过慢
    2. 可维护性较差，后续新增或修改主题较为麻烦
-
 2. **类名切换**
 
    实现：提前写好样式，通过类名切换来动态的改变样式
@@ -51,12 +73,12 @@
 
    1. 样式文件过大时，可能导致首屏加载过慢的问题
    2. 可维护性相对较差，后续新增或修改主题较为麻烦
-
 3. **css滤镜**
 
    实现：通过css的[filter](https://developer.mozilla.org/zh-CN/docs/Web/CSS/filter)来反转输入图像（[`invert()`](https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/invert)）
 
    > 当然还有其他功能，比如：高斯模糊、调整其亮度、调整输入图像的对比度、阴影、转换为灰度图、应用色相旋转、应用透明度、改变图像饱和度、转换为深褐色
+   >
 
    优点：
 
@@ -65,12 +87,12 @@
    缺点：
 
    1. 会将css所在的盒子颜色全部反转，不能实现区域的主题颜色自定义
-
 4. **css变量+根元素类名切换（或者自定义属性变更）**
 
    实现：通过定义主题类名来定义css变量，切换类名使css变量生效，然后对主题定制的地方使用css变量属性来实现动态的修改样式
 
    > 一般来说，自定义属性为[data-*](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Global_attributes/data-*)，比如命名：data-theme
+   >
 
    优点：
 
@@ -82,7 +104,6 @@
 
    1. 首屏加载时会栖牲一些时间加载样式资源
    2. 对无法操作DOM根元素的框架无法适用
-
 5. **css变量+:has伪类**
 
    实现：通过自定义主题控件(比如：单选框，选择器等)，然后通过:has伪类可以获取控件状态来自定义css变量，进行css的主题定制
@@ -123,7 +144,7 @@
 
 > sass是一门编译型语言，通过编译工具将sass转换为css，通过sass的语法可以帮助我们写更少的css来实现对应的功能
 
-实现：通过sass的map定义主题变量，定义混入遍历主题map，为每个主题生成作用域样式，然后用[&](https://sass.nodejs.cn/documentation/style-rules/parent-selector/)(父选择器 - sass特有)在使用该混入时能选择到该主题下的元素，同时定义当前主题和sass函数在作用域中能够获取当前的主题变量，来实现动态的修改样式
+实现：通过sass的map定义主题变量，定义混入遍历主题map，为每个主题生成作用域样式，然后用[&amp;](https://sass.nodejs.cn/documentation/style-rules/parent-selector/)(父选择器 - sass特有)在使用该混入时能选择到该主题下的元素，同时定义当前主题和sass函数在作用域中能够获取当前的主题变量，来实现动态的修改样式
 
 优点：
 
@@ -161,24 +182,20 @@
    实现：
 
    1. 切换主题的复选框在mouseenter时获取屏幕坐标，来确定扩张圆的圆心和半径
-
    2. 在复选框状态被改变时，通过[视图过渡 - startViewTransition](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/startViewTransition)的方式调整根元素的data-theme的值
-
    3. 再视图过渡返回的实例上兑现 伪元素树创建且过渡动画即将开始的Promise
-
    4. 通过[`Element`](https://developer.mozilla.org/zh-CN/docs/Web/API/Element)的 [animate](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/animate)对**暗色主题**执行动画，第一个参数传入关键帧，第二个参数传入配置，比如说：动画的时间（duration），指定动画运用在哪个伪元素（pseudoElement）
 
       > 注意：
       >
       > 1. 需要将新旧的过渡图层的动画置为空，因为默认的 CSS 动画是从新状态从旧状态上方“擦除”的，而不是过渡 => 参考：[ViewTransition：ready 属性](https://developer.mozilla.org/zh-CN/docs/Web/API/ViewTransition/ready)
       >
-      > 2. **视图过渡 API 的工作方式**：
+      >    1. **视图过渡 API 的工作方式**：
+      > 2. 当您使用 `document.startViewTransition()` 时，浏览器会创建两个视图：旧视图和新视图。
+      > 3. 旧视图是过渡开始前的视图，新视图是过渡结束后的视图。
+      > 4. 在过渡过程中，这两个视图会短暂地同时存在。
       >
-      >    - 当您使用 `document.startViewTransition()` 时，浏览器会创建两个视图：旧视图和新视图。
-      >    - 旧视图是过渡开始前的视图，新视图是过渡结束后的视图。
-      >    - 在过渡过程中，这两个视图会短暂地同时存在。
+      > 所以从暗色主题切换成亮色主题时，这里有一个关键点：在过渡开始时，`data-theme` 属性已经更新为 `"light"`，这意味着旧视图（暗色主题）已经“消失”了。浏览器需要知道如何处理这个旧视图，即使它的 `data-theme` 属性不再匹配。
       >
-      >    所以从暗色主题切换成亮色主题时，这里有一个关键点：在过渡开始时，`data-theme` 属性已经更新为 `"light"`，这意味着旧视图（暗色主题）已经“消失”了。浏览器需要知道如何处理这个旧视图，即使它的 `data-theme` 属性不再匹配。
+      > 通过设置 `html[data-theme="light"]::view-transition-old(root)` 的 `z-index`，您实际上是在告诉浏览器：“在从暗色主题切换到亮色主题时，即使旧视图的 `data-theme` 属性已经是 `'light'`，我仍然希望它表现得像旧视图一样，并且在堆叠顺序中位于下方。”
       >
-      >    通过设置 `html[data-theme="light"]::view-transition-old(root)` 的 `z-index`，您实际上是在告诉浏览器：“在从暗色主题切换到亮色主题时，即使旧视图的 `data-theme` 属性已经是 `'light'`，我仍然希望它表现得像旧视图一样，并且在堆叠顺序中位于下方。”
-

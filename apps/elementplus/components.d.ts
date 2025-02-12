@@ -12,8 +12,10 @@ declare module 'vue' {
     ElButton: typeof import('element-plus/es')['ElButton']
     ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
     ElDatePicker: typeof import('element-plus/es')['ElDatePicker']
+    ElDivider: typeof import('element-plus/es')['ElDivider']
     ElIcon: typeof import('element-plus/es')['ElIcon']
     ElInput: typeof import('element-plus/es')['ElInput']
+    ElLink: typeof import('element-plus/es')['ElLink']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
     ElMenuItemGroup: typeof import('element-plus/es')['ElMenuItemGroup']
@@ -23,5 +25,6 @@ declare module 'vue' {
     Hello: typeof import('./src/components/Hello.vue')['default']
     Logo: typeof import('./src/components/Logo.vue')['default']
     MessageDeom: typeof import('./src/components/MessageDeom.vue')['default']
+    Test: typeof import('./src/components/Test.vue')['default']
   }
 }

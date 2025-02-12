@@ -55,7 +55,9 @@
   switchContainerEl.addEventListener('mouseenter', function(event) {
     const { clientX, clientY } = event
     circle.x = clientX
+    console.log("🚀 - switchContainerEl.addEventListener - clientX:", clientX)
     circle.y = clientY
+    console.log("🚀 - switchContainerEl.addEventListener - clientY:", clientY)
     circle.radius = Math.hypot(
       Math.max(clientX, innerWidth - clientX),
       Math.max(clientY, innerHeight - clientY)
