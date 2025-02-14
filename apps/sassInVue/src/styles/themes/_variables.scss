@@ -1,0 +1,16 @@
+$themes: (
+  light: (
+    text-color: #1e2732,
+    bg1: #d5ebe1,
+    bg2: #eae5e3,
+    bg3: #efefef,
+    bg-img: url('../assets/sun.svg'),
+  ),
+  dark: (
+    text-color: #88bfb8,
+    bg1: #151d29,
+    bg2: #13393e,
+    bg3: #1a2847,
+    bg-img: url('../assets/moon.svg'),
+  )
+);

@@ -25,7 +25,7 @@ function toggleTheme(event: any) {
 </template>
 
 <style scoped lang="scss">
-@use './styles/theme.scss' as t;
+@use './styles/themes/output' as *;
 
 .page {
   height: 100%;
@@ -40,9 +40,9 @@ function toggleTheme(event: any) {
   top: 50%;
   right: 0;
   transform: translate(-55%, 0);
-  @include t.useTheme {
-    background-color: t.getVar('bg3');
-    color: t.getVar('text-color');
+  @include theme-use {
+    background-color: theme-getVar('bg3');
+    color: theme-getVar('text-color');
   }
   appearance: menulist;
   > option {
