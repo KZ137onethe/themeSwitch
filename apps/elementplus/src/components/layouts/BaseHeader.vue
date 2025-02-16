@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
-import { isDark, toggleDark, beControled, mode, modifyDefaultStyle } from '~/composables'
+import { isDark, toggleDark, themeControl, beControled } from '~/composables'
 
 function toggleTheme() {
   toggleDark()
-  modifyDefaultStyle()
+  themeControl.modifyDefaultStyle()
 }
 
 function switchCallback() {
-  modifyDefaultStyle()
+  themeControl.modifyDefaultStyle()
 }
 </script>
 
@@ -22,14 +22,14 @@ function switchCallback() {
     </el-menu-item>
 
     <div class="mode-switch">
-      <el-tooltip :content="mode.tooltip()" :raw-content="true" placement="left" :effect="isDark ? 'dark' : 'light'">
+      <el-tooltip :content="themeControl.mode.tooltip()" :raw-content="true" placement="left" :effect="isDark ? 'dark' : 'light'">
         <Icon icon="fe:question" class="pre-icon"></Icon>
       </el-tooltip>
       <el-switch
         v-model="beControled"
         size="large"
-        :inactive-text="mode.text[0]"
-        :active-text="mode.text[1]"
+        :inactive-text="themeControl.mode.text[0]"
+        :active-text="themeControl.mode.text[1]"
         active-value="true"
         inactive-value="false"
         @change="() => switchCallback()"

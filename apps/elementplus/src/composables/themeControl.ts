@@ -66,9 +66,12 @@ watch(() => beControled.value, (cur, pre) => {
   immediate: true
 })
 
-export {
-  beControled,
+export default {
   toggleBeControled,
   mode,
   modifyDefaultStyle
+}
+
+export {
+  beControled
 }

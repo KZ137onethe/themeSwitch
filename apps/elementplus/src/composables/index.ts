@@ -1,2 +1,2 @@
 export * from './dark'
-export * from './mode'
+export { default as themeControl, beControled } from './themeControl'
