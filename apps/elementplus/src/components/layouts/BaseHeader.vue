@@ -1,6 +1,15 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
-import { isDark, toggleDark } from '~/composables'
+import { isDark, toggleDark, beControled, mode, modifyDefaultStyle } from '~/composables'
+
+function toggleTheme() {
+  toggleDark()
+  modifyDefaultStyle()
+}
+
+function switchCallback() {
+  modifyDefaultStyle()
+}
 </script>
 
 <template>
@@ -11,42 +20,23 @@ import { isDark, toggleDark } from '~/composables'
         <span>Element Plus</span>
       </div>
     </el-menu-item>
-    <el-sub-menu index="2">
-      <template #title>
-        Workspace
-      </template>
-      <el-menu-item index="2-1">
-        item one
-      </el-menu-item>
-      <el-menu-item index="2-2">
-        item two
-      </el-menu-item>
-      <el-menu-item index="2-3">
-        item three
-      </el-menu-item>
-      <el-sub-menu index="2-4">
-        <template #title>
-          item four
-        </template>
-        <el-menu-item index="2-4-1">
-          item one
-        </el-menu-item>
-        <el-menu-item index="2-4-2">
-          item two
-        </el-menu-item>
-        <el-menu-item index="2-4-3">
-          item three
-        </el-menu-item>
-      </el-sub-menu>
-    </el-sub-menu>
-    <el-menu-item index="3" disabled>
-      Info
-    </el-menu-item>
-    <el-menu-item index="4">
-      Orders
-    </el-menu-item>
 
-    <el-menu-item h="full" @click="toggleDark()">
+    <div class="mode-switch">
+      <el-tooltip :content="mode.tooltip()" :raw-content="true" placement="left" :effect="isDark ? 'dark' : 'light'">
+        <Icon icon="fe:question" class="pre-icon"></Icon>
+      </el-tooltip>
+      <el-switch
+        v-model="beControled"
+        size="large"
+        :inactive-text="mode.text[0]"
+        :active-text="mode.text[1]"
+        active-value="true"
+        inactive-value="false"
+        @change="() => switchCallback()"
+      />
+    </div>
+
+    <el-menu-item h="full" @click="toggleTheme()">
       <button
         class="t-theme"
         style="height: var(--t-menu-item-height)"
@@ -69,6 +59,14 @@ import { isDark, toggleDark } from '~/composables'
 .el-menu-demo {
   &.t-menu--horizontal > .t-menu-item:nth-child(1) {
     margin-right: auto;
+  }
+}
+
+.mode-switch {
+  margin: auto 0;
+  .pre-icon {
+    vertical-align: middle;
+    margin-right: 0.5em;
   }
 }
 
