@@ -1,15 +1,8 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
-import { isDark, toggleDark, themeControl, beControled } from '~/composables'
+import { useTheme } from '~/composables'
 
-function toggleTheme() {
-  toggleDark()
-  themeControl.modifyDefaultStyle()
-}
-
-function switchCallback() {
-  themeControl.modifyDefaultStyle()
-}
+const { theme, toggleTheme } = useTheme()
 </script>
 
 <template>
@@ -21,27 +14,12 @@ function switchCallback() {
       </div>
     </el-menu-item>
 
-    <div class="mode-switch">
-      <el-tooltip :content="themeControl.mode.tooltip()" :raw-content="true" placement="left" :effect="isDark ? 'dark' : 'light'">
-        <Icon icon="fe:question" class="pre-icon"></Icon>
-      </el-tooltip>
-      <el-switch
-        v-model="beControled"
-        size="large"
-        :inactive-text="themeControl.mode.text[0]"
-        :active-text="themeControl.mode.text[1]"
-        active-value="true"
-        inactive-value="false"
-        @change="() => switchCallback()"
-      />
-    </div>
-
     <el-menu-item h="full" @click="toggleTheme()">
       <button
         class="t-theme"
         style="height: var(--t-menu-item-height)"
       >
-        <Icon v-if="isDark" icon="line-md:moon" width="30" height="30" color="#fff799" />
+        <Icon v-if="theme === 'dark'" icon="line-md:moon" width="30" height="30" color="#fff799" />
         <Icon v-else icon="line-md:sun-rising-filled-loop" width="30" height="30" color="#e18a3b" />
       </button>
     </el-menu-item>
