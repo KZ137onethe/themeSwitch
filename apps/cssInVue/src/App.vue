@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import useTheme, { type ThemeType } from './hooks/useTheme'
+import useTheme, { type ThemeValue } from './hooks/useTheme'
 
-const themeMap = new Map<ThemeType, object>([
+const themeMap = new Map<ThemeValue, object>([
   ['os', { toString: () => '跟随系统' }],
   ['light', { toString: () => '亮色主题' }],
   ['dark', { toString: () => '黑色主题'}]
 ])
-const { theme } = useTheme()
+const { theme, setTheme } = useTheme()
 
 function toggleTheme(event: any) {
-  theme.value = event.target.value
+  setTheme(event.target.value)
 }
 </script>
 
