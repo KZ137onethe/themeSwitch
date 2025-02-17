@@ -6,6 +6,11 @@ enum ThemeType {
 }
 type ThemeValue = `${ThemeType}`
 
+// 1.定义响应式主题变量
+// 2.获取主题初始值
+// 3.设置主题变量，存储到localstorage
+// 4.清空DOM根节点的所以类名，添加主题类名
+// 5.监听主题变量变化，有变化执行3和4
 function useTheme() {
   enum themeStorage {
     Key = '__theme__'
@@ -17,7 +22,7 @@ function useTheme() {
     setTheme(cur as ThemeValue)
   })
 
-  // 初始第一步
+  // 获取主题初始值
   // 从localStorage中取theme值，若没有，进行下一步
   // 从css中colorScheme获取其theme值，若没有，进行下一步
   // 默认取为light
