@@ -198,4 +198,11 @@
       > 所以从暗色主题切换成亮色主题时，这里有一个关键点：在过渡开始时，`data-theme` 属性已经更新为 `"light"`，这意味着旧视图（暗色主题）已经“消失”了。浏览器需要知道如何处理这个旧视图，即使它的 `data-theme` 属性不再匹配。
       >
       > 通过设置 `html[data-theme="light"]::view-transition-old(root)` 的 `z-index`，您实际上是在告诉浏览器：“在从暗色主题切换到亮色主题时，即使旧视图的 `data-theme` 属性已经是 `'light'`，我仍然希望它表现得像旧视图一样，并且在堆叠顺序中位于下方。”
-      >
+
+### 额外
+
+与主题相关的css属性：[color-scheme](https://developer.mozilla.org/zh-CN/docs/Web/CSS/color-scheme)
+
+与主题相关的媒体查询：[prefers-color-scheme](https://developer.mozilla.org/zh-CN/docs/Web/CSS/@media/prefers-color-scheme)
+
+这些在`/apps`中有所使用
