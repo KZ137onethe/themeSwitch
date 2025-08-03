@@ -45,7 +45,7 @@
 
 效果：视觉上的变化
 
-<img src="D:\FrontEndDevelopment\learn\themeSwitch\.resources\theme_ani.gif" alt="动画" style="zoom:80%;" />
+<img src="./.resources/theme_ani.gif" alt="动画" style="zoom:80%;" />
 
 ### 方案
 
